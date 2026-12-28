@@ -14,6 +14,12 @@ app.use(express.json());
 app.use("/api/data", router);
 
 app.use(errorHandler);
+
+// Health route
+app.get("/health", (req, res)=>{
+    res.send("API Running");
+});
+
 // Database connection
 dbConnection().catch(() => process.exit(1));
 // Server
